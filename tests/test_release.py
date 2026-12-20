@@ -1,8 +1,11 @@
 """Exercise the Release workflow without contacting GitHub or Cloudflare."""
 import base64
 import json
+from pathlib import Path
+import subprocess
+import tempfile
 import unittest
-from unittest.mock import patch, call
+from unittest.mock import patch
 
 from scripts import release
 
@@ -15,6 +18,9 @@ DATA = dict(version='0.1.0', source=SHA, assets='d' * 64)
 ENV = dict(GITHUB_ACTIONS='true', GITHUB_REF='refs/heads/main', GITHUB_REPOSITORY=release.REPO,
            GITHUB_WORKFLOW_REF=release.WORKFLOW, GITHUB_EVENT_NAME='workflow_dispatch',
            VERSION='0.1.0', GITHUB_SHA=SHA, DRY_RUN='true')
+
+
+RULES = [{'type': t} for t in ('creation', 'update', 'deletion', 'non_fast_forward')]
 
 
 def refs(sha):
@@ -65,16 +71,23 @@ class ReleaseTests(unittest.TestCase):
              patch.object(release, 'names', return_value=[]), \
              patch.object(release, 'site_digest', return_value=DATA['assets']), \
              patch.object(release, 'signed_snapshot', return_value=('{}', b'sig')) as sign, \
+             patch.object(release, 'check_rules') as rules, \
+             patch.object(release, 'snapshot_commit', return_value=TARGET) as snapshot, \
+             patch.object(release, 'promote') as promote, \
              patch.object(release, 'api', return_value=[]) as api, \
              patch.object(release, 'publish') as publish:
             release.main()
             sign.assert_called_once()
             api.assert_called_once_with(REFS)
+            rules.assert_called_once_with()
+            snapshot.assert_called_once_with(None, DATA, '{}', b'sig')
+            promote.assert_not_called()
             publish.assert_not_called()
 
     def test_recover_after_first_promotion_before_tagging(self):
         reads = {
             REFS: refs(TARGET),
+            'rules/branches/production': RULES,
             f'git/commits/{TARGET}': dict(message=release.message(DATA), author={'name': 'github-actions[bot]'},
                                          parents=[{'sha': SHA}]),
             f'contents/release.json?ref={TARGET}': dict(content=base64.b64encode(json.dumps(DATA).encode()).decode()),
@@ -98,7 +111,8 @@ class ReleaseTests(unittest.TestCase):
                  patch.object(release, 'names', lambda endpoint, field: ['v0.1.0'] if endpoint == existing else []), \
                  patch.object(release, 'site_digest', return_value=data['assets']), \
                  patch.object(release, 'signed_snapshot', return_value=('{}', b'sig')) as sign, \
-                 patch.object(release, 'promote') as promote, patch.object(release, 'publish') as publish:
+                 patch.object(release, 'snapshot_commit', return_value=TARGET), patch.object(release, 'promote') as promote, \
+                 patch.object(release, 'publish') as publish:
                 if allowed:
                     release.main()
                     self.assertEqual(sign.call_args.args[0], data)
@@ -153,35 +167,79 @@ class ReleaseTests(unittest.TestCase):
              patch.object(release, 'names', return_value=[]), \
              patch.object(release, 'site_digest', return_value=DATA['assets']), \
              patch.object(release, 'signed_snapshot', return_value=('{}', b'sig')), \
-             patch.object(release, 'api', side_effect=[refs(TARGET), commit, previous]), \
-             patch.object(release, 'promote') as promote, patch.object(release, 'publish') as publish:
+             patch.object(release, 'api', side_effect=[refs(TARGET), commit, previous, RULES]), \
+             patch.object(release, 'snapshot_commit', return_value=TARGET), patch.object(release, 'promote') as promote, \
+                 patch.object(release, 'publish') as publish:
             release.main()
             promote.assert_not_called()
             publish.assert_called_once_with(DATA, TARGET)
 
-    def test_create_or_fast_forward_only_if_production_is_unchanged(self):
-        paths = ['public', 'scripts/pages_build.py', 'scripts/release-key.pem', 'LICENSE',
-                 'ATTRIBUTION.md', 'THIRD_PARTY_NOTICES.md', '.github', 'tests']
-        tree = dict(truncated=False, tree=[dict(path=p, type='tree', mode='040000', sha=SHA) for p in paths])
-        for base, current in [(None, None), (None, TARGET), (BASE, BASE), (BASE, TARGET), (BASE, None)]:
-            data = DATA if base is None else DATA | {'version': '0.1.1'}
-            results = [tree, dict(sha=SHA), dict(sha=SHA), dict(sha=TARGET), refs(current), {}]
-            with self.subTest(base=base, current=current), patch.object(release, 'api', side_effect=results) as api:
-                if current != base:
-                    with self.assertRaisesRegex(SystemExit, 'Production changed'):
-                        release.promote(base, data, '{}', b'sig')
-                    self.assertEqual(api.call_args, call(REFS))
-                else:
-                    self.assertEqual(release.promote(base, data, '{}', b'sig'), TARGET)
-                    if base is None:
-                        self.assertEqual(api.call_args, call('git/refs', 'POST',
-                                                             {'ref': 'refs/heads/production', 'sha': TARGET}))
-                    else:
-                        self.assertEqual(api.call_args, call('git/refs/heads/production', 'PATCH',
-                                                             {'sha': TARGET, 'force': False}))
-                entries = api.call_args_list[2].args[2]['tree']
-                self.assertEqual({e['path'] for e in entries}, set(paths[:-2] + ['release.json', 'release.sig']))
-                self.assertEqual(api.call_args_list[3].args[2]['parents'], [SHA] if base is None else [BASE, SHA])
+    def test_rules_must_cover_writes_and_rewrites(self):
+        with patch.object(release, 'api', return_value=RULES) as api:
+            release.check_rules()
+            api.assert_called_once_with('rules/branches/production')
+        for missing in RULES:
+            with patch.object(release, 'api', return_value=[r for r in RULES if r != missing]), \
+                 self.assertRaisesRegex(SystemExit, 'server-side'):
+                release.check_rules()
+
+    def test_sandboxed_commit_has_only_reviewed_paths_and_expected_parents(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+
+            def git(*args):
+                return subprocess.check_output(['git', *args], cwd=root).decode().strip()
+
+            git('init', '-q', '-b', 'main')
+            paths = ['public/index.html', 'scripts/pages_build.py', 'scripts/release-key.pem',
+                     'LICENSE', 'ATTRIBUTION.md', 'THIRD_PARTY_NOTICES.md']
+            for name in paths + ['.github/workflows/release.yml', 'tests/other']:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('test')
+            git('add', '.')
+            git('-c', 'user.name=Test', '-c', 'user.email=test@example.org', 'commit', '-qm', 'Source')
+            sha = git('rev-parse', 'HEAD')
+            first = release.snapshot_commit(None, DATA | {'source': sha}, '{}', b'sig', root)
+            second = release.snapshot_commit(first, DATA | {'source': sha, 'version': '0.1.1'},
+                                             'signed release', b'signature', root)
+            self.assertEqual(git('show', '-s', '--format=%P', first), sha)
+            self.assertEqual(git('show', '-s', '--format=%P', second), f'{first} {sha}')
+            self.assertEqual(git('show', '-s', '--format=%an', second), 'github-actions[bot]')
+            self.assertEqual(git('rev-parse', second + ':public'), git('rev-parse', sha + ':public'))
+            self.assertEqual(git('show', second + ':release.sig'), 'signature')
+            self.assertEqual(set(git('ls-tree', '-r', '--name-only', second).splitlines()),
+                             set(paths + ['release.json', 'release.sig']))
+            self.assertEqual(git('status', '--porcelain'), '')
+            self.assertEqual(git('rev-parse', 'HEAD'), sha)
+            self.assertEqual(git('branch', '--list', 'production'), '')
+
+    def test_dry_run_rejects_deployment_identity(self):
+        with patch.dict(release.os.environ, ENV | {'WALK_RELEASE_SSH_KEY': 'unexpected'}, clear=True), \
+             self.assertRaisesRegex(SystemExit, 'must not have a deploy key'):
+            release.main()
+
+    def test_only_release_identity_advances_production(self):
+        with patch.object(release, 'production', side_effect=[BASE, TARGET]), \
+             patch.object(release.subprocess, 'run') as run:
+            release.promote(BASE, TARGET, 'test-credential')
+            cmd = run.call_args.args[0]
+            self.assertEqual(cmd, ['git', '-c', 'push.followTags=false', 'push', release.SSH_REMOTE,
+                                   TARGET + ':refs/heads/production'])
+            env = run.call_args.kwargs['env']
+            self.assertNotIn('GH_TOKEN', env)
+            self.assertNotIn('test-credential', str(cmd))
+            self.assertIn('StrictHostKeyChecking=yes', env['GIT_SSH_COMMAND'])
+            self.assertFalse(Path(env['GIT_SSH_COMMAND'].split(' -i ')[1]).exists())
+
+    def test_no_push_on_missing_key_or_changed_base(self):
+        for key, remote in [('', BASE), ('test-credential', TARGET), ('test-credential', None)]:
+            with patch.object(release, 'production', return_value=remote), \
+                 patch.object(release.subprocess, 'run') as run, self.assertRaises(SystemExit):
+                try:
+                    release.promote(BASE, TARGET, key)
+                finally:
+                    run.assert_not_called()
 
     def test_live_failure_blocks_release(self):
         with patch.object(release, 'wait_live'), patch.object(release.subprocess, 'run') as run:

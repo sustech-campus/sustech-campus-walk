@@ -26,12 +26,13 @@ jobs:
     uses: ./.github/workflows/ci.yml
   check:
     needs: verify
-    if: inputs.dry_run
+    if: github.ref == 'refs/heads/main' && inputs.dry_run
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
       - name: Verify the signed build with read-only repository access
         env:
@@ -43,6 +44,7 @@ jobs:
   publish:
     needs: verify
     if: github.ref == 'refs/heads/main' && github.event.inputs.dry_run == 'false' && !inputs.dry_run
+    environment: walk-release
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -50,6 +52,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
       - name: Prepare live browser checks
         run: |
@@ -60,5 +63,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
           DRY_RUN: 'false'
+          WALK_RELEASE_SSH_KEY: ${{ secrets.WALK_RELEASE_SSH_KEY }}
           PAGES_RELEASE_SIGNING_KEY: ${{ secrets.PAGES_RELEASE_SIGNING_KEY }}
         run: python3 -m scripts.release
