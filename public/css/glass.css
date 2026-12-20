@@ -1,0 +1,26 @@
+/* Keep the glass clear and let the scene provide the colour. */
+:root {
+  color-scheme: light;
+  --ink: #060d12;
+  --glass: rgb(255 255 255 / 28%);
+  --rim:
+    inset 0 1px 0 #ffffffa8, inset 0 -1px 0 #ffffff52, inset 1px 0 2px #ffffff52,
+    inset -1px 0 2px #ffffff30, inset 0 0 7px #ffffff24;
+  --sheen: linear-gradient(140deg, #ffffff1f, transparent 27%, transparent 75%, #ffffff14);
+  --shadow: 0 5px 18px #06152c1f, 0 1px 4px #07162124;
+  --glass-filter: blur(10px) saturate(155%) contrast(0.53) brightness(1.16);
+}
+.frosted {
+  color: var(--ink);
+  background: var(--sheen), var(--glass);
+  border: 1px solid #ffffff50;
+  box-shadow: var(--rim), var(--shadow);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: white;
+    --glass-filter: none;
+  }
+}

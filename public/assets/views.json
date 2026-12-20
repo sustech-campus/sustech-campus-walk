@@ -1,0 +1,906 @@
+[
+  {
+    "id": "sky",
+    "name": "全景",
+    "category": "校园全景",
+    "position": [
+      -239.279,
+      -874.31,
+      294.647
+    ],
+    "yaw": -1.4,
+    "pitch": -33.645,
+    "fov": 84
+  },
+  {
+    "id": "main-gate",
+    "name": "主校门",
+    "category": "校园地标",
+    "position": [
+      -71.62,
+      -699.95,
+      30.2
+    ],
+    "yaw": -51.67,
+    "pitch": 0.954,
+    "fov": 43,
+    "portrait": {
+      "position": [
+        -67.6,
+        -703.4,
+        30.5
+      ],
+      "yaw": -51.203,
+      "pitch": 3.28,
+      "fov": 82
+    }
+  },
+  {
+    "id": "square",
+    "name": "未来广场",
+    "category": "校园地标",
+    "position": [
+      -126,
+      -655,
+      116
+    ],
+    "yaw": -52.411,
+    "pitch": -29.242,
+    "fov": 50,
+    "portrait": {
+      "position": [
+        -126,
+        -655,
+        116
+      ],
+      "yaw": -52.411,
+      "pitch": -29.242,
+      "fov": 75
+    }
+  },
+  {
+    "id": "banyan",
+    "name": "大榕树",
+    "category": "校园地标",
+    "position": [
+      -461.855,
+      -425.812,
+      32.5
+    ],
+    "yaw": 51.006,
+    "pitch": 9.538,
+    "fov": 70.078
+  },
+  {
+    "id": "gate",
+    "name": "一号门",
+    "category": "校园地标",
+    "position": [
+      -275,
+      -882,
+      29.5
+    ],
+    "yaw": -27.121,
+    "pitch": 4.478,
+    "fov": 37,
+    "portrait": {
+      "position": [
+        -275,
+        -882,
+        29.5
+      ],
+      "yaw": -27.1,
+      "pitch": 5.1,
+      "fov": 78
+    }
+  },
+  {
+    "id": "stone",
+    "name": "校名石",
+    "category": "校园地标",
+    "position": [
+      -331.14,
+      -772.23,
+      30.33
+    ],
+    "yaw": -26.02,
+    "pitch": -0.65,
+    "fov": 46,
+    "portrait": {
+      "position": [
+        -330.4,
+        -773.5,
+        30.5
+      ],
+      "yaw": -26.3,
+      "pitch": -0.564,
+      "fov": 86
+    }
+  },
+  {
+    "id": "lynn",
+    "name": "琳恩图书馆",
+    "category": "图书馆",
+    "position": [
+      -459,
+      -438,
+      86
+    ],
+    "yaw": 161.896,
+    "pitch": -23.246,
+    "fov": 44,
+    "portrait": {
+      "position": [
+        -461,
+        -412,
+        104
+      ],
+      "yaw": 166.569,
+      "pitch": -24.949,
+      "fov": 81
+    }
+  },
+  {
+    "id": "admin",
+    "name": "行政楼",
+    "category": "教学科研",
+    "position": [
+      -498,
+      -731,
+      91
+    ],
+    "yaw": 26.086,
+    "pitch": -25.943,
+    "fov": 40,
+    "portrait": {
+      "position": [
+        -503.14,
+        -741.499,
+        96.687
+      ],
+      "yaw": 28.086,
+      "pitch": -26.943,
+      "fov": 82
+    }
+  },
+  {
+    "id": "teaching",
+    "name": "第一教学楼",
+    "category": "教学科研",
+    "position": [
+      -443,
+      -546,
+      91
+    ],
+    "yaw": -46.317,
+    "pitch": -24.08,
+    "fov": 41,
+    "portrait": {
+      "position": [
+        -425.174,
+        -563.025,
+        102.016
+      ],
+      "yaw": -44.317,
+      "pitch": -24.08,
+      "fov": 83
+    }
+  },
+  {
+    "id": "boguan",
+    "name": "第二教学楼",
+    "category": "教学科研",
+    "position": [
+      -499,
+      -559,
+      76
+    ],
+    "yaw": -122.939,
+    "pitch": -25.103,
+    "fov": 33,
+    "portrait": {
+      "fov": 79,
+      "position": [
+        -499,
+        -559,
+        76
+      ],
+      "yaw": -122.939,
+      "pitch": -24.103
+    }
+  },
+  {
+    "id": "research",
+    "name": "第一科研楼",
+    "category": "教学科研",
+    "position": [
+      -568,
+      -286,
+      113
+    ],
+    "yaw": -171.932,
+    "pitch": -26.272,
+    "fov": 48,
+    "portrait": {
+      "position": [
+        -564.079,
+        -271.436,
+        120.842
+      ],
+      "yaw": -165.932,
+      "pitch": -28.472,
+      "fov": 84
+    }
+  },
+  {
+    "id": "research-two",
+    "name": "第二科研楼",
+    "category": "教学科研",
+    "position": [
+      -753,
+      -529,
+      114
+    ],
+    "yaw": 61.049,
+    "pitch": -35.198,
+    "fov": 42,
+    "portrait": {
+      "position": [
+        -752,
+        -565,
+        136
+      ],
+      "yaw": 47.582,
+      "pitch": -36.575,
+      "fov": 79
+    }
+  },
+  {
+    "id": "biology",
+    "name": "生物楼",
+    "category": "教学科研",
+    "position": [
+      -737,
+      -425,
+      110
+    ],
+    "yaw": 154.036,
+    "pitch": -26.938,
+    "fov": 42,
+    "portrait": {
+      "position": [
+        -742,
+        -411.0,
+        121
+      ],
+      "yaw": 156.036,
+      "pitch": -26.938,
+      "fov": 85
+    }
+  },
+  {
+    "id": "taizhou",
+    "name": "台州楼",
+    "category": "教学科研",
+    "position": [
+      -754,
+      -697,
+      99
+    ],
+    "yaw": 35.882,
+    "pitch": -25.865,
+    "fov": 42,
+    "portrait": {
+      "position": [
+        -755,
+        -729,
+        128
+      ],
+      "yaw": 28.706,
+      "pitch": -30.612,
+      "fov": 81
+    }
+  },
+  {
+    "id": "science",
+    "name": "理学院",
+    "category": "教学科研",
+    "position": [
+      -395,
+      -881,
+      173
+    ],
+    "yaw": 16.624,
+    "pitch": -30.168,
+    "fov": 47,
+    "portrait": {
+      "position": [
+        -380,
+        -884,
+        217
+      ],
+      "yaw": 13.155,
+      "pitch": -39.871,
+      "fov": 86
+    }
+  },
+  {
+    "id": "business",
+    "name": "商学院",
+    "category": "教学科研",
+    "position": [
+      -230,
+      -608,
+      91
+    ],
+    "yaw": 13.518,
+    "pitch": -24.63,
+    "fov": 52,
+    "portrait": {
+      "position": [
+        -236,
+        -636,
+        123
+      ],
+      "yaw": 12.148,
+      "pitch": -28.682,
+      "fov": 87
+    }
+  },
+  {
+    "id": "zhihua",
+    "name": "智华教学楼",
+    "category": "教学科研",
+    "position": [
+      -380,
+      -525,
+      113
+    ],
+    "yaw": 66.37,
+    "pitch": -27.022,
+    "fov": 49,
+    "portrait": {
+      "position": [
+        -405,
+        -508,
+        124
+      ],
+      "yaw": 75.989,
+      "pitch": -26.046,
+      "fov": 87
+    }
+  },
+  {
+    "id": "center",
+    "name": "南科大中心",
+    "category": "校园地标",
+    "position": [
+      -590,
+      -456,
+      150
+    ],
+    "yaw": 37.067,
+    "pitch": -32.038,
+    "fov": 43,
+    "portrait": {
+      "position": [
+        -570,
+        -475,
+        161
+      ],
+      "yaw": 29.982,
+      "pitch": -33.009,
+      "fov": 83
+    }
+  },
+  {
+    "id": "yidan",
+    "name": "一丹图书馆",
+    "category": "图书馆",
+    "position": [
+      -466,
+      -381,
+      84
+    ],
+    "yaw": 15.232,
+    "pitch": -26.813,
+    "fov": 51,
+    "portrait": {
+      "position": [
+        -445,
+        -422,
+        107
+      ],
+      "yaw": 5.291,
+      "pitch": -26.247,
+      "fov": 86
+    }
+  },
+  {
+    "id": "sports-field",
+    "name": "风雨操场",
+    "category": "运动生活",
+    "position": [
+      -350,
+      80,
+      159
+    ],
+    "yaw": 151.255,
+    "pitch": -28.994,
+    "fov": 46,
+    "portrait": {
+      "position": [
+        -443,
+        -159,
+        189
+      ],
+      "yaw": 77.652,
+      "pitch": -36.991,
+      "fov": 77
+    }
+  },
+  {
+    "id": "zhicheng",
+    "name": "湖畔宿舍区",
+    "category": "运动生活",
+    "position": [
+      -270,
+      -189,
+      156
+    ],
+    "yaw": -32.425,
+    "pitch": -30.828,
+    "fov": 48,
+    "portrait": {
+      "position": [
+        -313,
+        -237,
+        191
+      ],
+      "yaw": -15.39,
+      "pitch": -35.921,
+      "fov": 84
+    }
+  },
+  {
+    "id": "halls",
+    "name": "学生宿舍区",
+    "category": "运动生活",
+    "position": [
+      -247,
+      -192,
+      275
+    ],
+    "yaw": -11.736,
+    "pitch": -24.9,
+    "fov": 47,
+    "portrait": {
+      "position": [
+        -29,
+        44,
+        369
+      ],
+      "yaw": -70.8,
+      "pitch": -43,
+      "fov": 78
+    }
+  },
+  {
+    "id": "nexus",
+    "name": "涵泳图书馆",
+    "category": "图书馆",
+    "position": [
+      -598.742,
+      148.541,
+      61.898
+    ],
+    "yaw": 76.709,
+    "pitch": -24.393,
+    "fov": 70,
+    "fixedLandscape": true,
+    "portrait": {
+      "position": [
+        -627.991,
+        141.632,
+        75.527
+      ],
+      "yaw": 75.309,
+      "pitch": -24.593,
+      "fov": 80
+    }
+  },
+  {
+    "id": "eng",
+    "name": "工学院",
+    "category": "教学科研",
+    "position": [
+      -852,
+      -43,
+      265
+    ],
+    "yaw": 69.201,
+    "pitch": -44.601,
+    "fov": 49,
+    "portrait": {
+      "position": [
+        -850,
+        -56,
+        339
+      ],
+      "yaw": 60.909,
+      "pitch": -53.033,
+      "fov": 87
+    }
+  },
+  {
+    "id": "research-north",
+    "name": "第三科研楼",
+    "category": "教学科研",
+    "position": [
+      -734.162,
+      189.853,
+      117.125
+    ],
+    "yaw": 24.965,
+    "pitch": -25.173,
+    "fov": 70,
+    "fixedLandscape": true,
+    "portrait": {
+      "position": [
+        -774.652,
+        102.883,
+        162.212
+      ],
+      "yaw": 23.465,
+      "pitch": -25.273,
+      "fov": 78
+    }
+  },
+  {
+    "id": "liyuan",
+    "name": "荔园",
+    "category": "运动生活",
+    "position": [
+      -430,
+      374,
+      189
+    ],
+    "yaw": 55.058,
+    "pitch": -29.415,
+    "fov": 45,
+    "portrait": {
+      "position": [
+        -441,
+        415,
+        229
+      ],
+      "yaw": 60.076,
+      "pitch": -39.911,
+      "fov": 71
+    }
+  },
+  {
+    "id": "chuangyuan",
+    "name": "创园",
+    "category": "教学科研",
+    "position": [
+      -226,
+      197,
+      222
+    ],
+    "yaw": 27.565,
+    "pitch": -31.89,
+    "fov": 44,
+    "portrait": {
+      "position": [
+        -339,
+        362,
+        237
+      ],
+      "yaw": 76.12,
+      "pitch": -37.962,
+      "fov": 72
+    }
+  },
+  {
+    "id": "huiyuan",
+    "name": "慧园",
+    "category": "教学科研",
+    "position": [
+      -84,
+      369,
+      178
+    ],
+    "yaw": 59.457,
+    "pitch": -32.152,
+    "fov": 43,
+    "portrait": {
+      "position": [
+        -148,
+        370,
+        220
+      ],
+      "yaw": 67.543,
+      "pitch": -32.315,
+      "fov": 77
+    }
+  },
+  {
+    "id": "xinyuan",
+    "name": "欣园",
+    "category": "运动生活",
+    "position": [
+      66,
+      765,
+      161
+    ],
+    "yaw": -35.742,
+    "pitch": -30.028,
+    "fov": 40,
+    "portrait": {
+      "position": [
+        86.229,
+        736.891,
+        181.017
+      ],
+      "yaw": -33.742,
+      "pitch": -32.028,
+      "fov": 78
+    }
+  },
+  {
+    "id": "stadium",
+    "name": "松禾体育场",
+    "category": "运动生活",
+    "position": [
+      30,
+      15,
+      179
+    ],
+    "yaw": 19.703,
+    "pitch": -41.864,
+    "fov": 52,
+    "portrait": {
+      "position": [
+        25.411,
+        2.184,
+        190.777
+      ],
+      "yaw": 19.703,
+      "pitch": -40.864,
+      "fov": 83
+    }
+  },
+  {
+    "id": "runyang",
+    "name": "润杨体育馆",
+    "category": "运动生活",
+    "position": [
+      57,
+      217,
+      98
+    ],
+    "yaw": 111,
+    "pitch": -20.9,
+    "fov": 42,
+    "portrait": {
+      "position": [
+        35.846,
+        224.284,
+        109.155
+      ],
+      "yaw": 111,
+      "pitch": -22.5,
+      "fov": 85
+    }
+  },
+  {
+    "id": "training",
+    "name": "综合训练馆",
+    "category": "运动生活",
+    "position": [
+      49,
+      96,
+      99
+    ],
+    "yaw": 74.5,
+    "pitch": -23.7,
+    "fov": 34,
+    "portrait": {
+      "position": [
+        40.361,
+        93.604,
+        103.431
+      ],
+      "yaw": 76.5,
+      "pitch": -23.3,
+      "fov": 78
+    }
+  },
+  {
+    "id": "faculty",
+    "name": "教师公寓",
+    "category": "运动生活",
+    "position": [
+      -183,
+      -121,
+      176
+    ],
+    "yaw": 72.489,
+    "pitch": -30.678,
+    "fov": 44,
+    "portrait": {
+      "position": [
+        -201,
+        -127,
+        214
+      ],
+      "yaw": 74.576,
+      "pitch": -36.237,
+      "fov": 85
+    }
+  },
+  {
+    "id": "experts",
+    "name": "专家公寓",
+    "category": "运动生活",
+    "position": [
+      95,
+      -265,
+      117
+    ],
+    "yaw": -28.46,
+    "pitch": -24.442,
+    "fov": 42,
+    "portrait": {
+      "position": [
+        108.678,
+        -290.233,
+        131.149
+      ],
+      "yaw": -28.46,
+      "pitch": -24.242,
+      "fov": 84
+    }
+  },
+  {
+    "id": "baseball",
+    "name": "棒球场",
+    "category": "运动生活",
+    "position": [
+      125.986,
+      -310.621,
+      111.453
+    ],
+    "yaw": -36.638,
+    "pitch": -49.065,
+    "fov": 70,
+    "fixedLandscape": true,
+    "portrait": {
+      "position": [
+        158.398,
+        -357.555,
+        177.177
+      ],
+      "yaw": -37.838,
+      "pitch": -51.065,
+      "fov": 87
+    }
+  },
+  {
+    "id": "medical",
+    "name": "医学院",
+    "category": "教学科研",
+    "position": [
+      255,
+      -263,
+      196
+    ],
+    "yaw": 49.764,
+    "pitch": -30.02,
+    "fov": 42,
+    "portrait": {
+      "position": [
+        185,
+        -260,
+        240
+      ],
+      "yaw": 57.106,
+      "pitch": -30.863,
+      "fov": 81
+    }
+  },
+  {
+    "id": "office",
+    "name": "办公楼",
+    "category": "教学科研",
+    "position": [
+      -37,
+      -294,
+      93
+    ],
+    "yaw": -32.829,
+    "pitch": -21.546,
+    "fov": 35,
+    "portrait": {
+      "position": [
+        -12,
+        -330,
+        126
+      ],
+      "yaw": -33.486,
+      "pitch": -27.748,
+      "fov": 75
+    }
+  },
+  {
+    "id": "humanities",
+    "name": "人文社会科学学院",
+    "category": "教学科研",
+    "position": [
+      12.113,
+      -230.681,
+      77.76
+    ],
+    "yaw": -138.877,
+    "pitch": -23.611,
+    "fov": 70,
+    "fixedLandscape": true,
+    "portrait": {
+      "position": [
+        80.661,
+        -156.728,
+        127.818
+      ],
+      "yaw": -140.077,
+      "pitch": -23.411,
+      "fov": 81
+    }
+  },
+  {
+    "id": "hospital",
+    "name": "附属医院（校本部）",
+    "category": "校园地标",
+    "position": [
+      158,
+      -102,
+      290
+    ],
+    "yaw": 164.239,
+    "pitch": -38.022,
+    "fov": 44,
+    "portrait": {
+      "position": [
+        455,
+        -229,
+        334
+      ],
+      "yaw": -131.299,
+      "pitch": -48.215,
+      "fov": 73
+    }
+  },
+  {
+    "id": "convention",
+    "name": "南科大会议中心",
+    "category": "校园地标",
+    "position": [
+      -504,
+      -718,
+      101
+    ],
+    "yaw": -144.615,
+    "pitch": -25.268,
+    "fov": 40,
+    "portrait": {
+      "position": [
+        -477,
+        -670,
+        129
+      ],
+      "yaw": -146.224,
+      "pitch": -23.355,
+      "fov": 73
+    }
+  }
+]

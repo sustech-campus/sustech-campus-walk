@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN" prefix="og: https://ogp.me/ns#" itemscope itemtype="https://schema.org/WebSite">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>南科大校园漫游</title>
+    <link rel="canonical" href="https://sustech-campus.online/" />
+    <meta name="theme-color" content="#122a26" />
+    <meta
+      name="description"
+      content="沿大沙河飞过琳恩图书馆，去松禾体育场看夜景。用手机或电脑自由探索南方科技大学的 3D 校园。独立制作，非校方网站。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="南科大校园漫游" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:url" content="https://sustech-campus.online/" />
+    <meta property="og:title" itemprop="name" content="南科大校园漫游" />
+    <meta
+      property="og:description"
+      itemprop="description"
+      content="沿大沙河飞过琳恩图书馆，去松禾体育场看夜景。用手机或电脑自由探索南方科技大学的 3D 校园。"
+    />
+    <meta property="og:image" content="https://sustech-campus.online/share/campus-v1.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="南科大校园漫游，橙色纸飞机飞过夕阳下的校园与深圳天际线" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="南科大校园漫游" />
+    <meta
+      name="twitter:description"
+      content="Fly over Lynn Library and follow the Dasha River through a 3D recreation of SUSTech in Shenzhen, from dawn to night."
+    />
+    <meta name="twitter:image" content="https://sustech-campus.online/share/campus-v1.jpg" />
+    <meta name="twitter:image:alt" content="An orange paper plane over SUSTech and the Shenzhen skyline at sunset." />
+    <meta itemprop="image" content="https://sustech-campus.online/share/flight-v1.jpg" />
+    <link rel="image_src" href="https://sustech-campus.online/share/flight-v1.jpg" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg?v=2" />
+    <link rel="stylesheet" href="./css/glass.css?v=11" />
+    <link rel="stylesheet" href="./css/style.css?v=22" />
+    <link rel="preload" href="./assets/views.json?v=43" as="fetch" crossorigin />
+    <link rel="modulepreload" href="./vendor/three.js?v=42.1" />
+    <link rel="preload" href="./assets/preview.geo?v=42.1" as="fetch" crossorigin />
+    <link rel="preload" href="./assets/surface.bin?v=42.1" as="fetch" crossorigin />
+    <script type="importmap">
+      {
+        "imports": {
+          "./js/foliage-floor.js": "./js/foliage-floor.js?v=42.1",
+          "./js/finishes.js": "./js/finishes.js?v=42.1",
+          "./js/stream.js": "./js/stream.js?v=42.1",
+          "./js/visibility.js": "./js/visibility.js?v=42.1",
+          "./js/quality.js": "./js/quality.js?v=42.1",
+          "./js/tile-codec.js": "./js/tile-codec.js?v=42.1",
+          "./js/clusters.js": "./js/clusters.js?v=42.1",
+          "./js/decoder.js": "./js/decoder.js?v=43",
+          "./vendor/three.js": "./vendor/three.js?v=42.1",
+          "./js/drone.js": "./js/drone.js?v=46",
+          "./js/icons.js": "./js/icons.js?v=7",
+          "./js/locale.js": "./js/locale.js?v=43.1",
+          "./js/geometry.js": "./js/geometry.js?v=42.1",
+          "./js/scene-buffer.js": "./js/scene-buffer.js?v=42.1",
+          "./js/lighting.js": "./js/lighting.js?v=42.1",
+          "./js/lamps.js": "./js/lamps.js?v=42.1",
+          "./js/landmarks.js": "./js/landmarks.js?v=45",
+          "./js/locator.js": "./js/locator.js?v=42.1",
+          "./js/lawn.js": "./js/lawn.js?v=42.1",
+          "./js/folds.js": "./js/folds.js?v=42.1",
+          "./js/water.js": "./js/water.js?v=42.1",
+          "./js/reflections.js": "./js/reflections.js?v=42.1",
+          "./js/airspace.js": "./js/airspace.js?v=43",
+          "./js/pilot.js": "./js/pilot.js?v=7",
+          "./js/banyan.js": "./js/banyan.js?v=42.1",
+          "./js/people.js": "./js/people.js?v=42.1",
+          "./js/vehicles.js": "./js/vehicles.js?v=42.1",
+          "./js/trees.js": "./js/trees.js?v=42.1"
+        }
+      }
+    </script>
+    <script type="module" src="./js/entry.js?v=42.1"></script>
+    <script type="module" src="./js/app.js?v=50"></script>
+  </head>
+  <body>
+    <noscript>
+      <div class="offline-cover">
+        <img src="./share/flight-v1.jpg" width="512" height="512" alt="纸飞机飞过黄昏的南科大校园" />
+        <strong>南科大校园漫游</strong>
+        <span>请启用 JavaScript 进入 3D 校园</span>
+        <a href="./assets/cover.webp?v=42.1">查看校园全景</a>
+      </div>
+    </noscript>
+    <main id="world" inert>
+      <div
+        id="stage"
+        tabindex="0"
+        role="region"
+        aria-label="南科大校园。拖动环视，WASD 移动，Q 下降，E 上升。"
+      >
+        <canvas id="model" aria-hidden="true"></canvas>
+        <div id="veil"></div>
+      </div>
+      <div id="spots" role="group" aria-label="建筑位置"></div>
+      <header>
+        <button id="locator" class="frosted" aria-label="放大小地图" aria-expanded="false">
+          <canvas aria-hidden="true"></canvas><span aria-hidden="true"></span>
+        </button>
+        <div class="toolbar-space">
+          <div class="utility frosted" role="group" aria-label="视角工具">
+            <button id="gear" data-icon="speed" aria-label="切换慢速、标准、快速"></button>
+            <button id="daylight" aria-label="切换时段">
+              <span data-time="0" data-name="清晨" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 17h20M5 21h14M7 17a5 5 0 0 1 10 0M12 3v6m-3-3 3-3 3 3M3 10l2 2m16-2-2 2" />
+                </svg>
+              </span>
+              <span data-time="1" data-name="上午" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="5" />
+                  <path d="M12 2v2M4.9 4.9l1.5 1.5m11.2 0 1.5-1.5M2 12h2m16 0h2M4 20h16" />
+                </svg>
+              </span>
+              <span data-time="2" data-name="中午" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4.5" />
+                  <path
+                    d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+                  />
+                </svg>
+              </span>
+              <span data-time="3" data-name="下午">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 4v3M4 8l2 2m14-2-2 2" />
+                </svg>
+              </span>
+              <span data-time="4" data-name="夜晚" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14ZM17 3v5m-2.5-2.5h5M21 9v2m-1-1h2"
+                  />
+                </svg>
+              </span>
+            </button>
+            <button id="pins" aria-label="隐藏地标名称" aria-pressed="true" data-icon="tag"></button>
+            <button id="language" aria-label="Switch to English" lang="en">EN</button>
+            <button id="share" aria-label="分享当前视角" data-icon="share"></button>
+            <button id="guide" aria-label="漫游指南" data-icon="help"></button>
+          </div>
+        </div>
+      </header>
+      <div id="sticks">
+        <div class="stick frosted" role="group" id="leftStick" aria-label="上下升降，左右转向">
+          <i></i>
+        </div>
+        <div class="stick frosted" role="group" id="rightStick" aria-label="前后左右移动">
+          <i></i>
+        </div>
+      </div>
+      <div id="loading" class="frosted" hidden role="status"></div>
+      <div id="notice" class="frosted" hidden role="status"></div>
+      <footer>
+        <div class="hud">
+          <section class="current" aria-live="polite" aria-atomic="true">
+            <span id="counter"></span> <span id="category"></span>
+            <h1 id="name"></h1>
+          </section>
+          <button
+            id="fold"
+            class="frosted"
+            aria-label="收起机位栏"
+            aria-expanded="true"
+            aria-controls="slides steps"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m5 9 7 7 7-7" />
+            </svg>
+          </button>
+          <div id="commands" class="frosted">
+            <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span data-t>移动</span></span>
+            <span><kbd>Q</kbd><kbd>E</kbd><span data-t>下降 / 上升</span></span>
+            <span><kbd>Shift</kbd><span data-t>加速</span></span>
+            <span
+              ><svg
+                width="16"
+                height="19"
+                viewBox="0 0 16 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <rect x="2" y="1" width="12" height="18" rx="6" />
+                <path d="M8 5v4" /></svg
+              ><span data-t>拖动转向</span></span
+            >
+          </div>
+          <div id="instruments" class="instruments frosted" role="group" aria-label="飞行数据">
+            <div><small data-t>高度</small><b id="altitude">—</b> m</div>
+            <div><small data-t>航速</small><b id="velocity">—</b> m/s</div>
+            <div><small data-t>航向</small><b id="heading">—</b></div>
+          </div>
+        </div>
+        <div class="rail">
+          <div id="slides" class="frosted" role="group" aria-label="推荐机位"></div>
+          <div class="step" id="steps">
+            <button class="frosted" id="prev" aria-label="上一机位" data-icon="prev"></button>
+            <button class="frosted" id="next" aria-label="下一机位" data-icon="next"></button>
+          </div>
+        </div>
+      </footer>
+    </main>
+    <dialog id="entry" class="frosted" aria-labelledby="entry-title" aria-describedby="entry-status" closedby="none">
+      <div class="entry-heading">
+        <h2 id="entry-title" tabindex="-1" autofocus data-t>漫游须知</h2>
+        <button id="entry-language" class="frosted" type="button" aria-label="Switch to English" lang="en">EN</button>
+      </div>
+      <div class="entry-terms" tabindex="0" role="region" aria-label="项目说明与用户守则">
+        <p class="entry-intro">
+          <strong data-t>这是南方科技大学校园的非官方三维复刻。</strong>
+          <span data-t>模型由 GPT-6.3 Astra 依据</span>
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
+          <span data-t>和公开高程数据构建，并参考校园全景、实拍照片和视频。</span>
+        </p>
+        <section>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/>
+          </svg>
+          <div>
+            <h3 data-t>非测绘成果</h3>
+            <p data-t>建筑尺寸、位置和地形高差含估算，可能与实景有出入。请勿用于实地导航、工程设计或无人机飞行规划。</p>
+          </div>
+        </section>
+        <section>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.25"/><path d="m8.5 7.5 3.5 4 3.5-4M9 11.5h6M9 14.5h6M12 11.5v5.7"/>
+          </svg>
+          <div>
+            <h3 data-t>禁止商业使用</h3>
+            <p data-t>本项目仅供非商业浏览、学习与交流。不得将模型、截图或录屏用于销售、广告推广、付费服务等商业用途。</p>
+          </div>
+        </section>
+        <section>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.5c2.3 1.8 5 2.8 8 3.2v5.6c0 4.6-3.3 8-8 10.2-4.7-2.2-8-5.6-8-10.2V5.7c3-.4 5.7-1.4 8-3.2Z"/><path d="m8.5 11.8 2.4 2.4 4.8-5"/>
+          </svg>
+          <div>
+            <h3 data-t>遵守法律与公序良俗</h3>
+            <p data-t>须遵守中华人民共和国法律法规。严禁利用本项目从事违法或违背公序良俗的活动，侵犯他人隐私或危害校园安全。</p>
+          </div>
+        </section>
+        <section>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15V3m-4.5 4.5L12 3l4.5 4.5M7 10H5.5A1.5 1.5 0 0 0 4 11.5v8A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H17"/>
+          </svg>
+          <div>
+            <h3 data-t>如实分享，尊重权利</h3>
+            <p data-t>分享时请注明为非官方模拟画面，不得冒充实拍或校方发布。校方标识及第三方素材的使用须遵循各自的授权条款。</p>
+          </div>
+        </section>
+      </div>
+      <div class="entry-actions">
+        <button id="entry-accept" class="frosted" type="button" disabled>
+          <span data-t>我已阅读并同意</span>
+          <span id="entry-count" aria-hidden="true">（10 秒）</span>
+        </button>
+        <span id="entry-status" role="status" data-t>阅读 10 秒后可选择同意。页面在后台时暂停计时。</span>
+      </div>
+    </dialog>
+    <dialog id="info" class="frosted">
+      <div class="bar">
+        <h2 data-t>漫游指南</h2>
+        <button data-close data-icon="close" aria-label="关闭指南"></button>
+      </div>
+      <article>
+        <div class="guideRows">
+          <div>
+            <span data-icon="pin"></span>
+            <p data-t>点缩略图前往推荐位置，拖动环视。</p>
+          </div>
+          <div class="desktop">
+            <span data-icon="keyboard"></span>
+            <p data-t>WASD 移动，Q 降 E 升，Shift 加速，滚轮缩放。</p>
+          </div>
+          <div class="touch">
+            <span data-icon="stick"></span>
+            <p data-t>左杆升降转向，右杆移动，双指缩放。</p>
+          </div>
+          <div>
+            <span data-icon="speed"></span>
+            <p data-t>点仪表切换速度，点太阳或月亮切换时段。</p>
+          </div>
+          <div>
+            <span data-icon="tag"></span>
+            <p data-t>点标签图标显示地名，点地名直达。</p>
+          </div>
+          <div>
+            <span data-icon="range"></span>
+            <p data-t>地图上方为北，橙色虚线为飞行边界。</p>
+          </div>
+        </div>
+        <a class="project-link" href="https://github.com/sustech-campus" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </article>
+    </dialog>
+  </body>
+</html>
