@@ -79,6 +79,12 @@ python3 scripts/check-site.py
 
 [网页 CI](.github/workflows/ci.yml) 会检查面向 `main` 的合并请求和推送。Chromium 测试、版本选择和回滚步骤见[发布指南](RELEASING.md)。
 
+## 参与项目
+
+[反馈网页问题](https://github.com/sustech-campus/sustech-campus-walk/issues/new?template=viewer.yml) · [纠正校园模型](https://github.com/sustech-campus/sustech-campus-studio/issues/new?template=campus.yml) · [贡献指南](https://github.com/sustech-campus/.github/blob/main/CONTRIBUTING.zh-CN.md)
+
+点击漫游里的**分享**按钮，可以复制包含机位和时段的链接。如果网页打不开，写下操作步骤和遇到的现象即可。
+
 ## 来源与许可
 
 这是非官方复刻。模型由 GPT-6.3 Astra 依据 OpenStreetMap 和公开高程数据构建，并参考校园全景、照片和视频。建筑尺寸与地形高差含估算，仅供可视化展示。

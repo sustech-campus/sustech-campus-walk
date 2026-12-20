@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Campus Correction · 校园纠错
+    url: https://github.com/sustech-campus/sustech-campus-studio/issues/new?template=campus.yml
+    about: Tell Studio what looks different on campus. 向 Studio 反馈模型与实景的差异。
+  - name: Studio Bug · 工具问题
+    url: https://github.com/sustech-campus/sustech-campus-studio/issues/new?template=tools.yml
+    about: Report download, Blender or export problems. 反馈母版下载、Blender 或导出问题。

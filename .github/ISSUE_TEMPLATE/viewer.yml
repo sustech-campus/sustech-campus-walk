@@ -1,0 +1,43 @@
+name: Viewer Bug · 网页问题
+description: Report controls, loading, rendering or layout problems. 反馈操控、加载、画面或界面问题。
+title: "[Viewer] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in English or Chinese. If you are unsure what caused the problem, start here.
+        可用中文或英文。暂时不确定原因也可以在这里反馈。
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce · 如何触发
+      description: Where did you start, and what did you do? 从哪里开始，做了什么操作？
+      placeholder: |
+        Start at the panorama, descend to the main gate, then turn back.
+        从全景机位降到主校门，快速转身再折返。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened? · 遇到了什么问题？
+      description: Describe what you saw and what you expected. 请描述实际表现和预期效果。
+    validations:
+      required: true
+  - type: input
+    id: view
+    attributes:
+      label: Shared view · 机位链接
+      description: Use Share in the viewer to capture the time and camera position. 点击漫游里的分享按钮，复制含时段和机位的完整链接。
+  - type: input
+    id: environment
+    attributes:
+      label: Device and network · 设备与网络
+      description: Device, browser, screen orientation and connection, if known. 可填写设备、浏览器、横竖屏和网络情况。
+      placeholder: "iPhone 15 · Safari · Portrait / 竖屏 · Wi-Fi"
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or recording · 截图或录屏
+      description: Hide personal information before uploading. 上传前请遮挡个人信息。

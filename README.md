@@ -79,6 +79,12 @@ python3 scripts/check-site.py
 
 [Viewer CI](.github/workflows/ci.yml) checks changes on pull requests and pushes to `main`. See [browser testing and releases](RELEASING.md) for Chromium setup, version selection and rollback.
 
+## Contribute
+
+[Report a viewer bug](https://github.com/sustech-campus/sustech-campus-walk/issues/new?template=viewer.yml) · [Suggest a campus correction](https://github.com/sustech-campus/sustech-campus-studio/issues/new?template=campus.yml) · [Contribution guide](https://github.com/sustech-campus/.github/blob/main/CONTRIBUTING.md)
+
+Use **Share** in the viewer to include your exact viewpoint and time of day. If the viewer won't open, describe what you tried and what happened.
+
 ## Attribution and license
 
 This is an unofficial reconstruction by GPT-6.3 Astra based on OpenStreetMap, elevation data, panoramas, photos and videos. Dimensions and heights are approximate. Use it for visualization only.
