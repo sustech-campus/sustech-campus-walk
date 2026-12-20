@@ -1,8 +1,0 @@
-* text=auto
-*.webp binary
-*.glb binary
-*.bin binary
-*.geo binary
-*.png binary
-# Preserve generated shaders as produced by the pinned Three.js build.
-public/vendor/three.js linguist-generated=true -diff

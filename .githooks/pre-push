@@ -1,8 +1,0 @@
-#!/bin/sh
-# Check the destination ref even for an explicit refspec, force push or deletion.
-while read -r local_ref local_oid remote_ref remote_oid; do
-    if [ "$remote_ref" = refs/heads/production ]; then
-        echo 'Direct updates to production are disabled. Run Actions → Release on main.' >&2
-        exit 1
-    fi
-done

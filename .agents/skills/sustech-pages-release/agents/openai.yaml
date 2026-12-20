@@ -1,4 +1,0 @@
-interface:
-  display_name: "SUSTech Pages Release"
-  short_description: "Check campus files and verify a Pages deployment"
-  default_prompt: "Use $sustech-pages-release to check the public folder and verify the deployed campus against this checkout."

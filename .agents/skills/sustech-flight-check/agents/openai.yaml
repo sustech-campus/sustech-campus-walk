@@ -1,4 +1,0 @@
-interface:
-  display_name: "SUSTech Flight Check"
-  short_description: "Check campus drone speeds and responsive controls"
-  default_prompt: "Use $sustech-flight-check to verify flight speed, input and the viewpoint strip in the local viewer."
